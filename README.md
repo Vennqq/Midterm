@@ -1,6 +1,6 @@
 # Vennfolio
 
-A responsive React and Tailwind CSS portfolio for Venn Angelo Rocafort, built with Vite. It includes an introduction, about section, CvSU vision and mission, CvSU Focus and Calculator projects, education and skills, a progress checklist, and a validated contact form.
+A responsive React and Tailwind CSS portfolio for Venn Angelo Rocafort, built with Vite. It includes an introduction, about section, CvSU vision and mission, CvSU Focus and Calculator projects, education and skills, and a validated contact form.
 
 ## Run locally
 
@@ -25,6 +25,6 @@ The contact form validates the fields in the browser and opens the visitor's ema
 1. Push the completed project to a GitHub repository.
 2. In Vercel, import that repository and keep the project root as the root directory.
 3. Use the Vite defaults: build command `npm run build`, output directory `dist`.
-4. Deploy, then open the generated public URL and test navigation, the project filters and dialogs, checklist persistence, contact form validation, and mobile layout.
+4. Deploy, then open the generated public URL and test navigation, the project filters and dialogs, contact form validation, and mobile layout.
 
 `vercel.json` records the Vite build and output settings. A Vercel account and repository authorization are required to publish the site.

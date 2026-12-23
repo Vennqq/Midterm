@@ -15,8 +15,9 @@ export default function Projects() {
   const shown = projects.filter((p) => filter === "All" || p.category === filter)
 
   return (
-    <section id="projects" className="py-16">
-      <h2 className="text-3xl">Projects</h2>
+    <section id="projects" className="band bg-white">
+      <div className="wrap">
+      <h2>Projects</h2>
       <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
         {categories.map((c) => (
           <button
@@ -30,24 +31,27 @@ export default function Projects() {
           </button>
         ))}
       </div>
-      <ul className="mt-8 grid gap-6 md:grid-cols-2">
+      <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
         {shown.map((p) => (
           <li
             key={p.id}
-            className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-colors hover:border-ink/40"
+            className="flex flex-col"
           >
             <img
               src={p.image}
               alt={p.imageAlt}
               width="960"
               height="640"
-              className="aspect-[3/2] w-full border-b border-line object-cover object-top"
+              className="aspect-[3/2] w-full rounded-2xl border border-ink/15 object-cover object-top"
             />
-            <div className="flex flex-1 flex-col p-6">
+            <div className="flex flex-1 flex-col pt-5">
               <h3 className="text-2xl">{p.title}</h3>
-              <p className="mt-1 text-sm text-ink/70">{p.course}</p>
-              <p className="mt-4 text-ink/80">{p.summary}</p>
-              <p className="mb-6 mt-4 text-sm font-medium">{p.tools.join(", ")}</p>
+              <p className="mt-1 text-sm text-ink/70">
+                {p.course}
+                {p.role && `. My role: ${p.role}`}
+              </p>
+              <p className="mt-3 max-w-prose text-ink/80">{p.summary}</p>
+              <p className="mb-5 mt-3 text-sm font-medium">{p.tools.join(", ")}</p>
               <div className="mt-auto flex flex-wrap gap-3">
                 <a
                   className="btn-dark"
@@ -84,7 +88,10 @@ export default function Projects() {
             <h3 id="project-title" className="text-2xl">
               {selected.title}
             </h3>
-            <p className="mt-1 text-sm text-ink/70">{selected.course}</p>
+            <p className="mt-1 text-sm text-ink/70">
+              {selected.course}
+              {selected.role && `. My role: ${selected.role}`}
+            </p>
             <p className="mt-4 text-ink/80">{selected.details}</p>
             <h4 className="mt-6 font-semibold">What it does</h4>
             <ul className="mt-2 list-disc space-y-2 pl-5 text-ink/80 marker:text-violet">
@@ -99,6 +106,9 @@ export default function Projects() {
               <a className="btn-dark" href={selected.link} target="_blank" rel="noreferrer">
                 Open project
               </a>
+              <a className="btn-light" href={selected.code} target="_blank" rel="noreferrer">
+                View code
+              </a>
               <button type="button" className="btn-light" onClick={() => dialog.current.close()}>
                 Close
               </button>
@@ -106,6 +116,7 @@ export default function Projects() {
           </div>
         )}
       </dialog>
+      </div>
     </section>
   )
 }

@@ -44,10 +44,11 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="grid gap-8 py-16 md:grid-cols-2">
+    <section id="contact" className="band bg-lime">
+      <div className="wrap grid gap-10 md:grid-cols-2 md:gap-16">
       <div>
-        <h2 className="text-3xl">Contact</h2>
-        <p className="mt-3 max-w-prose text-ink/80">
+        <h2>Contact</h2>
+        <p className="mt-6 max-w-prose text-lg">
           The form opens your email app with the message filled in. You can also write to me directly.
         </p>
         <ul className="mt-4">
@@ -71,7 +72,7 @@ export default function Contact() {
         </ul>
       </div>
 
-      <form noValidate onSubmit={submit} className="card space-y-5">
+      <form noValidate onSubmit={submit} className="space-y-5 rounded-2xl bg-white p-6 sm:p-8">
         {fields.map(({ name, label, ...rest }) => {
           const Field = name === "message" ? "textarea" : "input"
           return (
@@ -105,6 +106,7 @@ export default function Contact() {
           {opened && "Finish sending the message in your email app. If nothing opened, use the address on this page."}
         </p>
       </form>
+      </div>
     </section>
   )
 }

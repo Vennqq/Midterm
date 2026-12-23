@@ -1,97 +1,112 @@
 import Header from "./components/Header.jsx"
+import Hero from "./components/Hero.jsx"
 import Projects from "./components/Projects.jsx"
-import Checklist from "./components/Checklist.jsx"
 import Contact from "./components/Contact.jsx"
-import { about, cvsu, education, profile, skills } from "./data.js"
+import { about, cvsu, education, facts, learning, profile, skills } from "./data.js"
 
 export default function App() {
   return (
     <div id="top">
       <Header />
-      <main className="mx-auto max-w-5xl divide-y divide-line px-5">
-        <section className="py-20 md:py-28">
-          <h1 className="max-w-3xl text-4xl leading-tight sm:text-5xl md:text-6xl">
-            Hi, I'm <span className="box-decoration-clone bg-lime px-2">{profile.name}</span>
-          </h1>
-          <p className="mt-6 text-lg text-ink/80">
-            {profile.role} at {profile.school}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#projects" className="btn-dark">
-              See my projects
-            </a>
-            <a href="#contact" className="btn-light">
-              Contact me
-            </a>
-            {profile.cv && (
-              <a href={profile.cv} download className="btn-light">
-                Download CV
-              </a>
-            )}
-          </div>
-        </section>
+      <main>
+        <Hero />
 
-        <section id="about" className="py-16">
-          <h2 className="text-3xl">About me</h2>
-          <div className="mt-4 max-w-prose space-y-4 text-lg text-ink/80">
-            {about.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
-          </div>
-        </section>
-
-        <section id="cvsu" className="py-16">
-          <h2 className="text-3xl">CvSU vision and mission</h2>
-          <div className="mt-6 grid gap-8 md:grid-cols-2">
+        <section id="about" className="band">
+          <div className="wrap grid gap-10 md:grid-cols-2 md:gap-16">
             <div>
-              <h3 className="text-xl">Vision</h3>
-              <p className="mt-2 text-ink/80">{cvsu.vision}</p>
+              <h2>About me</h2>
+              <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed text-ink/80">
+                {about.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </div>
             </div>
-            <div>
-              <h3 className="text-xl">Mission</h3>
-              <p className="mt-2 text-ink/80">{cvsu.mission}</p>
-            </div>
+            <dl className="self-end border-t border-ink/20">
+              {facts.map(([label, value]) => (
+                <div key={label} className="grid gap-1 border-b border-ink/20 py-4 sm:grid-cols-3">
+                  <dt className="text-ink/70">{label}</dt>
+                  <dd className="font-medium sm:col-span-2">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <p className="mt-6 text-sm">
-            Summarized.{" "}
-            <a className="font-semibold underline hover:text-violet" href={cvsu.source} target="_blank" rel="noreferrer">
-              Read the official text on the CvSU website
-            </a>
-          </p>
         </section>
 
         <Projects />
 
-        <section id="education" className="grid gap-10 py-16 md:grid-cols-2">
-          <div>
-            <h2 className="text-3xl">Education</h2>
-            <ul className="mt-6 space-y-6">
-              {education.map((e) => (
-                <li key={e.title}>
-                  <h3 className="text-xl">{e.title}</h3>
-                  <p className="mt-1 text-ink/80">{e.place}</p>
-                  <p className="text-sm text-ink/70">{e.period}</p>
+        <section id="learning" className="band">
+          <div className="wrap">
+            <h2>What each lab taught me</h2>
+            <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {learning.map(([lab, project, lesson]) => (
+                <li key={lab} className="border-t-4 border-violet pt-4">
+                  <p className="text-sm text-ink/70">{lab}</p>
+                  <h3 className="mt-1 text-xl">{project}</h3>
+                  <p className="mt-2 text-ink/80">{lesson}</p>
                 </li>
               ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="text-3xl">Skills</h2>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {skills.map((s) => (
-                <li key={s} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium">
-                  {s}
-                </li>
-              ))}
-            </ul>
+            </ol>
           </div>
         </section>
 
-        <Checklist />
+        <section id="cvsu" className="band bg-ink text-white">
+          <div className="wrap">
+            <h2>CvSU vision and mission</h2>
+            <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
+              <div>
+                <h3 className="text-xl text-lime">Vision</h3>
+                <p className="mt-3 text-lg leading-relaxed text-white/90">{cvsu.vision}</p>
+              </div>
+              <div>
+                <h3 className="text-xl text-lime">Mission</h3>
+                <p className="mt-3 text-lg leading-relaxed text-white/90">{cvsu.mission}</p>
+              </div>
+            </div>
+            <a className="link mt-8 inline-block py-2 focus-visible:outline-lime" href={cvsu.source} target="_blank" rel="noreferrer">
+              Read more on the CvSU website
+            </a>
+          </div>
+        </section>
+
+        <section id="education" className="band">
+          <div className="wrap grid gap-14 md:grid-cols-2 md:gap-16">
+            <div>
+              <h2>Education</h2>
+              <ul className="mt-8 border-t border-ink/20">
+                {education.map((e) => (
+                  <li key={e.title} className="border-b border-ink/20 py-5">
+                    <h3 className="text-xl">{e.title}</h3>
+                    <p className="mt-1 text-ink/80">{e.place}</p>
+                    <p className="mt-1 text-sm text-ink/70">{e.period}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2>Skills</h2>
+              <dl className="mt-8 border-t border-ink/20">
+                {skills.map(([group, items]) => (
+                  <div key={group} className="border-b border-ink/20 py-5">
+                    <dt className="text-sm text-ink/70">{group}</dt>
+                    <dd className="mt-1 font-display text-xl font-medium leading-relaxed">{items.join(", ")}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+
         <Contact />
       </main>
-      <footer className="border-t border-line py-8 text-center text-sm text-ink/70">
-        {profile.name}, {new Date().getFullYear()}
+      <footer className="bg-ink py-8 text-sm text-white/80">
+        <div className="wrap flex flex-wrap items-center justify-between gap-4">
+          <p>
+            {profile.name}, {new Date().getFullYear()}
+          </p>
+          <a href="#top" className="link py-2 focus-visible:outline-lime">
+            Back to top
+          </a>
+        </div>
       </footer>
     </div>
   )
